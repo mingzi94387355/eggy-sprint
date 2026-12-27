@@ -6,18 +6,18 @@
     <title>蛋仔飞毛腿 · 蛋小黄，冲！</title>
     <meta
       name="description"
-      content="《蛋仔飞毛腿》是一款带 5 条命的 Three.js 横屏高速无尽跑酷：官方蛋小黄自动向前奔跑，跳跃、二段跳、翻滚，越过路障、叠叠箱、尖刺、巡逻机与断口；收集金币，吃磁铁、护盾、双倍星、时缓沙漏和爱心，从晨光大街一路冲过糖果海岸、霓虹夜市、樱花山谷和云端星桥。"
+      content="《蛋仔飞毛腿》是一款带 5 条命、五处场景五种跑酷形态的 Three.js 横屏高速无尽跑酷：晨光大街地面疾跑，糖果海岸踏浪冲浪，霓虹夜市空中滑索，樱花山谷樱风滑翔，云端星桥三段星跃；收集金币，吃磁铁、护盾、双倍星、时缓沙漏和爱心，一路冲过五处风景。"
     />
     <meta property="og:title" content="蛋仔飞毛腿 · 蛋小黄，横屏全速开跑！" />
     <meta
       property="og:description"
-      content="带 5 条命的 Three.js 横屏高速跑酷：跳跃、二段跳、翻滚，躲开六类障碍，收集金币与五种道具；五处场景，一路加速。"
+      content="五处场景五种跑酷形态：地面疾跑、踏浪冲浪、霓虹滑索、樱风滑翔、云端星跃；5 条命、六类障碍、五种道具，横屏全速开跑。"
     />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#ffd15c" />
     <link rel="icon" type="image/svg+xml" href="./favicon-sprint.svg" />
-    <script type="module" crossorigin src="./assets/sprint-Ce8S6uLN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/sprint-5hiFinbg.css">
+    <script type="module" crossorigin src="./assets/sprint-bsRLNzPN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/sprint-CRFJU9kh.css">
   </head>
   <body class="play-page sprint-page">
     <div class="play-layout">
@@ -39,7 +39,7 @@
           class="game-canvas"
           tabindex="0"
           role="application"
-          aria-label="蛋仔飞毛腿：蛋小黄有 5 条命，自动向前跑。点击画面、跳跃键或空格起跳，空中再按一次二段跳；遇到限高杆或巡逻机按翻滚键或下方向键，从下面翻滚过去。跳过路障、叠叠箱、尖刺和断口，收集金币，吃磁铁、护盾、双倍星、时缓沙漏和爱心，跑得越远速度越快。"
+          aria-label="蛋仔飞毛腿：蛋小黄有 5 条命，自动向前跑，并随五处场景切换跑酷形态。晨光大街跳跃、二段跳、翻滚；糖果海岸踩着冲浪板滑行；霓虹夜市腾空后按翻滚扣上光轨；樱花山谷腾空会自动张翼滑翔；云端星桥可连按三次跳跃。跳过路障、叠叠箱、尖刺和断口，收集金币，吃磁铁、护盾、双倍星、时缓沙漏和爱心，跑得越远速度越快。"
         ></canvas>
 
         <div class="speed-lines" id="speed-lines" aria-hidden="true">
@@ -58,6 +58,7 @@
           <i style="--top: 76%; --len: 95px; --delay: -0.42s; --alpha: 0.46"></i>
           <i style="--top: 94%; --len: 175px; --delay: -0.58s; --alpha: 0.55"></i>
         </div>
+        <div class="mode-glow" aria-hidden="true"></div>
         <div class="slow-tint" aria-hidden="true"></div>
         <div class="damage-flash" id="damage-flash" aria-hidden="true"></div>
         <div class="float-layer" id="float-layer" aria-hidden="true"></div>
@@ -92,6 +93,10 @@
                 <i class="sprint-world-chip__dot" aria-hidden="true"></i>
                 <span id="world-name">晨光大街</span>
                 <span class="sprint-world-chip__num" id="world-num">01/05</span>
+              </div>
+              <div class="mode-chip" id="mode-chip" data-mode="sprint" role="status" aria-label="当前跑酷形态：街区疾跑。跳跃 · 二段跳 · 翻滚">
+                <span class="mode-chip__icon" id="mode-icon" aria-hidden="true">跑</span>
+                <span class="mode-chip__name" id="mode-name">街区疾跑</span>
               </div>
               <div class="sprint-dist-chip">
                 <span>距离</span>
@@ -199,8 +204,9 @@
               <div class="sprint-start-hero">
                 <span class="overlay__eyebrow">独立试玩版 · 横屏高速跑酷</span>
                 <h2 class="overlay__title sprint-title" id="start-title">蛋仔<span>飞毛腿</span></h2>
-                <p class="overlay__copy">蛋小黄带着 5 条命冲出晨光大街！跳跃、二段跳、翻滚，躲开障碍、收集金币和五种道具，一路冲过五处风景。</p>
+                <p class="overlay__copy">蛋小黄带着 5 条命冲出晨光大街！五处场景五种跑酷形态：冲浪、滑索、滑翔、星跃，一路躲开六类障碍、收集金币与道具！</p>
                 <div class="sprint-start-badges" aria-label="游戏内容">
+                  <span>5 种跑酷</span>
                   <span>5 条命</span>
                   <span>5 种道具</span>
                   <span>6 类障碍</span>
